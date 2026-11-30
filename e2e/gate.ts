@@ -231,6 +231,11 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // `.table-wrap { overflow-x: auto }`), so without this filter every reflow
     // report would name a table that is not the problem.
     const clipped = (el: Element): boolean => {
+      // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+      // the nearest scroller, so skip ancestors that do not establish one.
+      const pos = getComputedStyle(el).position;
+      if (pos === "fixed") return false;
+      let needPositioned = pos === "absolute";
       let n = el.parentElement;
       // Stop BEFORE <body>. When `body { overflow-x: hidden }` propagates to the
       // viewport, body itself answers "hidden" to this walk — so every element
@@ -239,7 +244,22 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
       // avoid: a viewport-level clip is the DEFECT, not a legitimate scroller.
       // Only a genuine scrolling container INSIDE the page excuses an overflow.
       while (n && n !== doc && n !== document.body) {
-        const ox = getComputedStyle(n).overflowX;
+        const style = getComputedStyle(n);
+        if (needPositioned) {
+          if (
+            style.position === "static" &&
+            style.transform === "none" &&
+            style.filter === "none" &&
+            style.perspective === "none" &&
+            !style.contain.includes("paint") &&
+            !style.contain.includes("layout")
+          ) {
+            n = n.parentElement;
+            continue;
+          }
+          needPositioned = false;
+        }
+        const ox = style.overflowX;
         if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return true;
         n = n.parentElement;
       }
