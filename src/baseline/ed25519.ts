@@ -1,8 +1,6 @@
 /**
- * The all-or-nothing baseline: a plain Ed25519-signed credential, the shape
- * of today's JWTs and mobile driver's licenses. To prove ANY field, the
- * holder must hand over ALL fields plus the signature — and that signature is
- * a stable byte string, identical on every presentation.
+ * The baseline signs one Ed25519 credential document. In this presentation
+ * model the holder sends all fields plus the same signature every time.
  */
 import { ed25519 } from '@noble/curves/ed25519.js'
 import { ascii } from '../bbs/ciphersuite'

@@ -194,7 +194,7 @@ function wireBaseline(): void {
     const { baseline } = state!
     const valid = await client.call<boolean>('verifyEd25519', [baseline.payload, baseline.signature, baseline.publicKey])
     out.replaceChildren(
-      verifierView('What the verifier receives (Ed25519 / JWT-style)', [
+      verifierView('What the verifier receives (whole-document Ed25519)', [
         el(
           'ul',
           {},
@@ -206,7 +206,7 @@ function wireBaseline(): void {
         rawIndicator(`Ed25519 signature verifies: ${valid} — the credential is genuine.`),
         verdictIndicator(
           'alarm',
-          'PRIVACY BROKEN — the question was one bit ("at least 18?"); the answer was all six fields plus a reusable signature. This is what today’s signed credentials do.',
+          'PRIVACY BROKEN — the question was one bit ("at least 18?"); this whole-document presentation sent all six fields plus a reusable signature.',
         ),
       ]),
       statusLine(
@@ -287,7 +287,8 @@ function renderPresentation(pres: Presentation, verified: boolean): HTMLElement[
       verified
         ? verdictIndicator(
             'ok',
-            `ACCEPT — the verifier learned the ${revealed.length} revealed value${revealed.length === 1 ? '' : 's'} and nothing else. "Verified" and "saw almost nothing" at the same time: that gap is the lab.`,
+            `ACCEPT — the proof authenticated ${revealed.length} revealed value${revealed.length === 1 ? '' : 's'}. ` +
+              (revealed.length === FIELD_KEYS.length ? 'All six field values were sent.' : 'The other field values stayed private.'),
           )
         : verdictIndicator('alarm', 'REJECT — the presentation does not verify.'),
     ]),

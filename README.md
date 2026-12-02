@@ -1,10 +1,10 @@
 # Credential Veil — crypto-lab
 
-Anonymous credentials with **BBS selective disclosure** over BLS12-381, in the browser. Prove you're at least 18 from a signed credential containing your birth date — without showing the birth date, without showing the signature, and without the verifier being able to link this presentation to the last one.
+Explore **BBS selective disclosure** over BLS12-381 in the browser. The age exercise checks a predicate over the hidden birth date without revealing it or the issuer signature. Fresh proof values support unlinkability at the proof layer. Revealed fields and context can still link presentations.
 
 ## What It Is
 
-A signed credential (a JWT, a mobile driver's license) is an **all-or-nothing artifact**: to prove one field, you hand over the whole document plus the signature that binds it — and that signature is a stable byte string that links every place you show it. BBS signatures (Boneh–Boyen–Shacham lineage, modernized by Camenisch–Drijvers–Lehmann, specified in the evolving **CFRG BBS Internet-Draft**) break that: the issuer signs N messages once; the holder proves knowledge of that signature while revealing only the k messages they choose, in a freshly randomized presentation each time.
+The baseline signs one six-field Ed25519 document. Passing that whole document to a verifier reveals every field, and sending the same signature can link presentations. [SD-JWT](https://www.rfc-editor.org/rfc/rfc9901.html#section-4.2.4) and [mobile driving licence designs](https://www.aamva.org/getmedia/bb4fee66-592d-4d39-813a-8fdfd910268a/MobileDLGuidelines1-5.pdf#page=35) support selective disclosure through other presentation mechanisms. In the BBS exhibit the issuer signs the six fields once. The holder creates a fresh proof of knowledge of that original signature, revealing the selected fields for that presentation. See [CFRG BBS draft-14 §3.5.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-14#section-3.5.3).
 
 **On the name:** this lab implements the CFRG draft's scheme, which the draft calls plain **BBS** — its signature is the pair `(A, e)`. **BBS+** is a distinct scheme: the Au–Susilo–Mu variant (*Constant-Size Dynamic k-TAA*, SCN 2006), whose signature carries an extra blinding scalar, `(A, e, s)`. The two are often conflated; this repo means the former throughout.
 
@@ -36,12 +36,12 @@ One deliberate encoding deviation, for honesty: five credential fields are mappe
 3. **Randomized presentations** — present the same credential three times; the page counts and highlights shared 8-byte runs and reports repeated disclosed values. Flip to Ed25519 to see the identical signature, three times. The byte comparison illustrates randomization; it cannot prove unlinkability or diagnose a privacy failure from a matching run.
 4. **Age ≥ 18 predicate** — a bit-decomposition range proof over a Pedersen commitment, challenge-linked into the BBS proof so the committed value *is* the signed DOB. The 15-bit proof establishes an inclusive difference of 0 to 32,767 days between the public cutoff and the hidden birth date. Older adults outside that window need a wider proof. The underage example is 16 on the UTC check date. Try that credential honestly (no proof exists), then force a forgery and watch the real verifier separate "genuine signature" from "impossible transcript".
 5. **Revocation, the honest tension** — a real status-list bitstring. Revoke bit #17, check it as the verifier, and read the price: the index is a stable correlation handle that undoes the unlinkability you just saw. Stated, not solved.
-6. **What hides what, from whom** — BBS vs blind signatures (signer-blind at issuance, still all-or-nothing at showing) vs ring signatures (hides *who*, not *what*) vs plain JWT/mDL.
+6. **What hides what, from whom** — compare BBS, blind signatures, ring signatures and the whole-document Ed25519 baseline.
 
 ## When to Use It
 
 - Teaching or learning what "anonymous credentials" and "selective disclosure" actually mean at the algebra level.
-- Understanding why W3C Verifiable Credentials / ISO mDoc communities are adopting BBS for privacy-preserving presentation.
+- Comparing BBS presentations with selective disclosure mechanisms used by other credential formats.
 - Seeing why revocation is the hard open edge of credential privacy.
 - **Do NOT use** this code to build a production wallet or issuer: it is a demo — no constant-time discipline, no key management, no protocol hardening, no audit.
 

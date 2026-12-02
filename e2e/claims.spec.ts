@@ -148,6 +148,12 @@ async function setRevealed(page: Page, keys: string[]): Promise<void> {
 test('exhibit 1 hands over every field and a reusable signature, and says so', async ({ page }) => {
   await ready(page)
 
+  const intro = page.locator('.intro-panel')
+  await expect(intro.getByRole('link', { name: 'SD-JWT' })).toHaveAttribute('href', /rfc9901/)
+  await expect(intro.getByRole('link', { name: 'mobile driving licence designs' })).toHaveAttribute('href', /MobileDLGuidelines/)
+  await expect(intro).toContainText('proves knowledge of that issuer signature')
+  await expect(page.getByRole('rowheader', { name: "Whole-document Ed25519 (this page's baseline)" })).toBeVisible()
+
   // The card and the picker describe the same six-field credential.
   await expect(page.locator('#credential-card .cred-field')).toHaveCount(FIELD_COUNT)
   await expect(page.locator('#sd-fields input[type=checkbox]')).toHaveCount(FIELD_COUNT)
@@ -177,6 +183,7 @@ test('exhibit 1 hands over every field and a reusable signature, and says so', a
   await expect(verdict).toHaveClass(/indicator-alarm/)
   await expect(verdict).toContainText('PRIVACY BROKEN')
   await expect(verdict).toContainText('all six fields plus a reusable signature')
+  await expect(verdict).toContainText('this whole-document presentation')
   await expect(page.locator('#baseline-out .status-line')).toContainText(
     'the two indicators disagree on purpose',
   )
@@ -207,9 +214,9 @@ test('exhibit 2 reveals exactly what was checked, and never the signature', asyn
     expect(hidden).toBe(FIELD_COUNT - keys.length)
 
     // The ACCEPT verdict counts the same revealed values, with plural agreement.
-    const claimed = int(body.match(/the verifier learned the (\d+) revealed value/)?.[1])
+    const claimed = int(body.match(/the proof authenticated (\d+) revealed value/)?.[1])
     expect(claimed).toBe(keys.length)
-    expect(body).toContain(`${keys.length} revealed value${keys.length === 1 ? '' : 's'} and nothing else`)
+    expect(body).toContain(keys.length === FIELD_COUNT ? 'All six field values were sent.' : 'The other field values stayed private.')
 
     // The hexblock's stated size must be the size of the hex inside it.
     const block = page.locator('#sd-out .hexblock')

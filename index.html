@@ -185,9 +185,9 @@
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            Every time you show an ID to prove one thing, you leak everything on it — and the signature itself is a
-            perfect tracking beacon that links your visits together. BBS lets an issuer sign once while the holder
-            proves exactly what's needed, differently every time.
+            Hand over a whole signed document and the verifier receives every field. Showing the same signature again
+            can link those presentations. BBS lets an issuer sign once and lets the holder make a fresh proof while
+            revealing only the fields they choose.
           </p>
         </aside>
       </header>
@@ -197,11 +197,13 @@
       <section class="panel intro-panel" aria-labelledby="intro-h">
         <h2 id="intro-h">What is this?</h2>
         <p>
-          A signed credential — a driver's license, a JWT, a mobile ID — is an <strong>all-or-nothing artifact</strong>:
-          to prove one field, you hand over the whole document and the signature that binds it. BBS signatures break
-          that. The issuer signs the six fields <em>once</em>; the holder can then prove, as many times as they like,
-          that a valid signature exists over any subset of fields they choose to reveal — without ever showing the
-          signature itself. Standard BBS protects the <em>proof value</em> from being used to identify which credential
+          In this lab's baseline, the issuer signs one document containing all six fields. Handing over that document
+          reveals all six. <a href="https://www.rfc-editor.org/rfc/rfc9901.html#section-4.2.4">SD-JWT</a> and
+          <a href="https://www.aamva.org/getmedia/bb4fee66-592d-4d39-813a-8fdfd910268a/MobileDLGuidelines1-5.pdf#page=35">mobile driving licence designs</a>
+          already support selective disclosure through other presentation mechanisms. In the BBS exhibit, the issuer
+          signs the original six fields <em>once</em>. The holder proves knowledge of that issuer signature while
+          revealing only the fields selected for this presentation. The signature itself stays private.
+          Standard BBS protects the <em>proof value</em> from being used to identify which credential
           produced it, even by colluding issuers and verifiers. Revealed values and other context can still identify
           you. Exhibit 3 illustrates proof randomization and measures repeated disclosures; it does not prove unlinkability.
         </p>
@@ -231,8 +233,8 @@
       <section class="panel" aria-labelledby="baseline-h">
         <h2 id="baseline-h">1 · The problem: all-or-nothing disclosure</h2>
         <p>
-          This is what a signed JWT or mobile driver's license does today. The credential is Ed25519-signed as one
-          blob. Try to prove just one thing — that you're at least 18 — and watch what the verifier actually receives.
+          The baseline sends one Ed25519-signed document. Try to prove you're at least 18 and watch what the verifier
+          actually receives when you send the whole document.
         </p>
         <button id="baseline-run" type="button" disabled>Prove "at least 18" the old way</button>
         <div id="baseline-out" class="exhibit-out"></div>
@@ -402,7 +404,7 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Plain JWT / mDL (this page's baseline)</th>
+                <th scope="row">Whole-document Ed25519 (this page's baseline)</th>
                 <td>All fields</td>
                 <td>All fields + the signature</td>
                 <td>Yes — identical signature every time</td>
