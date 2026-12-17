@@ -10,12 +10,14 @@ The baseline signs one six-field Ed25519 document. Passing that whole document t
 
 **What's real:** the BBS implementation on this page is hand-rolled to the draft's pseudocode (ciphersuite **BLS12-381-SHA-256**) on top of `@noble/curves` for the BLS12-381 pairing arithmetic, and passes the official fixture KATs — signing, verification, proof generation and proof verification. The Ed25519 baseline, the Pedersen-commitment age range proof, and the status-list bitstring are also real and run live.
 
-**Current BBS baseline:** [draft-14, 29 October 2026](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt),
+**Tested BBS baseline:** [draft-14, 29 October 2026](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt),
 with all 30 fixture files matched byte for byte to [publisher commit 434522c](https://github.com/decentralized-identity/bbs-signature/tree/434522cf17ad970707080a62ce5ac19bcdb82acd).
 The SHA-256 BBS core is reviewed and tested against this numbered reference,
 including publisher intermediate traces and malformed-input controls.
 See the [baseline review](docs/bbs-baseline-review.md) and [source pins](docs/spec-provenance.md).
 This remains a draft and does not validate the custom age-proof composition.
+
+[CFRG draft-16, 15 December 2026](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16#section-3.6.3) is the current base BBS draft as of 17 December. It removes SHAKE-256 from the base draft and retains draft-15’s explicit requirement that the holder verify the issuer’s signature before generating a proof. Credential Veil already does that in its base proof path. The tested SHA-256 implementation and vectors remain pinned to draft-14; this note does not establish draft-16 conformance.
 
 **30 October 2026 correction:** draft-14 removes draft-13’s incorrect rejection of
 zero signed messages. The BBS core now accepts an empty message list while still
