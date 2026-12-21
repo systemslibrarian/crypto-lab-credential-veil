@@ -132,3 +132,16 @@ precomputed or faked to hide the cost.
 This lab derives CoreSign’s e deterministically from the signing key, signed tuple and domain. Repeating the same issuance yields the same signature artifact; changing a signed field or header changes its context. Presenting the existing credential generates fresh proof randomness without issuing a new signature. The live three-presentation exhibit demonstrates that distinction. These theorems do not prove this custom DOB/age composition or browser side-channel safety.
 
 The active baseline is now [draft-14-sha256-20261030](docs/spec-provenance.md): numbered draft-14 plus an immutable publisher fixture/tooling snapshot, source review and executed vector/boundary tests. Existing fixture bytes are unchanged. The original editor-draft/download revision remains unknown and is retained as a brief historical note; it is no longer the active reference.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Ed25519 baseline.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Defines the Ed25519 signature used by the baseline exhibit.
+- **Tested BBS draft baseline.** T. Looker, V. Kalos, A. Whitehead, M. Lodder, G. Bernstein. The BBS Signature Scheme. draft-irtf-cfrg-bbs-signatures-14, IRTF Internet-Draft, 29 October 2026. [Official draft (no DOI listed)](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt). Work in progress. Numbered draft associated with the lab’s documented draft-14 SHA-256 baseline; fixture provenance is recorded separately in docs/spec-provenance.md.
+- **Hashing to curve.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Reference for the hash-to-curve operations used by the BBS point generators.
+- **Later BBS draft discussed by the lab.** T. Looker, V. Kalos, A. Whitehead, M. Lodder, G. Bernstein. The BBS Signature Scheme. draft-irtf-cfrg-bbs-signatures-16, IRTF Internet-Draft, 15 December 2026. [Official draft (no DOI listed)](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16). Work in progress. This is the later revision discussed in the existing status note; the lab’s tested baseline remains draft-14, with no draft-16 conformance claim.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list are generated from `src/reading.json`; run `npm run reading:write` after editing it. `npm run reading:check` runs before the build. DOI and edition metadata are recorded in [docs/doi-verification.json](docs/doi-verification.json). This bibliographic check does not establish a complete literature review or change the tested BBS baseline.

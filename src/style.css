@@ -547,3 +547,18 @@ details[open] summary {
     flex-direction: column;
   }
 }
+
+/* Visible bibliography shares the existing dark/light palette. */
+#further-reading {
+  margin: 1.5rem 0;
+  padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg-panel);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--link); }

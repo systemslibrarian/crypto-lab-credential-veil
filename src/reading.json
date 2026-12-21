@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Ed25519 baseline",
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the Ed25519 signature used by the baseline exhibit."
+  },
+  {
+    "label": "Tested BBS draft baseline",
+    "citation": "T. Looker, V. Kalos, A. Whitehead, M. Lodder, G. Bernstein. The BBS Signature Scheme. draft-irtf-cfrg-bbs-signatures-14, IRTF Internet-Draft, 29 October 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt",
+    "noDoiReason": "No DOI listed by the official draft publisher.",
+    "note": "Work in progress. Numbered draft associated with the lab’s documented draft-14 SHA-256 baseline; fixture provenance is recorded separately in docs/spec-provenance.md."
+  },
+  {
+    "label": "Hashing to curve",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-21",
+    "note": "Reference for the hash-to-curve operations used by the BBS point generators."
+  },
+  {
+    "label": "Later BBS draft discussed by the lab",
+    "citation": "T. Looker, V. Kalos, A. Whitehead, M. Lodder, G. Bernstein. The BBS Signature Scheme. draft-irtf-cfrg-bbs-signatures-16, IRTF Internet-Draft, 15 December 2026.",
+    "doi": null,
+    "catalogId": "CL35723",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16",
+    "noDoiReason": "No DOI listed by the official draft publisher.",
+    "note": "Work in progress. This is the later revision discussed in the existing status note; the lab’s tested baseline remains draft-14, with no draft-16 conformance claim."
+  }
+]
