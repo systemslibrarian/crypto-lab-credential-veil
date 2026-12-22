@@ -34,5 +34,21 @@
     "officialSource": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16",
     "noDoiReason": "No DOI listed by the official draft publisher.",
     "note": "Work in progress. This is the later revision discussed in the existing status note; the lab’s tested baseline remains draft-14, with no draft-16 conformance claim."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines SHA-256, the hash function used by this lab’s BLS12-381-SHA-256 BBS profile and supporting digest operations. The exact BBS transcript and message-to-scalar rules remain pinned to the separately linked draft-14 baseline."
+  },
+  {
+    "label": "Pedersen commitment foundation",
+    "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, LNCS 576, pp. 129–140, 1992.",
+    "doi": "10.1007/3-540-46766-1_9",
+    "catalogId": "CL10115",
+    "checkedUtc": "2026-12-22",
+    "note": "Pedersen’s original work supplies the hiding commitment construction used in the lab’s custom age-proof layer. It is a commitment foundation, not a specification or validation of the BBS-plus-age-proof composition implemented here."
   }
 ]
