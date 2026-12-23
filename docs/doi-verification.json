@@ -75,6 +75,68 @@
       "editionNote": "CRYPTO 1991 proceedings published in 1992. Crossref omits the publication year; the proceedings year follows the publisher citation. The later online archive date is distinct.",
       "catalogRowAtCheck": 10380,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-031-30589-4_24",
+      "title": "Revisiting BBS Signatures",
+      "authors": [
+        "Stefano Tessaro",
+        "Chenzhi Zhu"
+      ],
+      "year": 2023,
+      "venue": "Advances in Cryptology – EUROCRYPT 2023",
+      "catalogId": "EP2023-0275",
+      "citation": "Stefano Tessaro, Chenzhi Zhu. Revisiting BBS Signatures. Advances in Cryptology – EUROCRYPT 2023, LNCS, pp. 691–721, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-30589-4_24",
+      "catalogIdentityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-981-95-5119-4_13",
+      "title": "On the Concrete Security of BBS/BBS+ Signatures",
+      "authors": [
+        "Rutchathon Chairattana-Apirom",
+        "Stefano Tessaro"
+      ],
+      "year": 2025,
+      "venue": "Advances in Cryptology – ASIACRYPT 2025",
+      "catalogId": "CL7119",
+      "citation": "Rutchathon Chairattana-Apirom, Stefano Tessaro. On the Concrete Security of BBS/BBS+ Signatures. Advances in Cryptology – ASIACRYPT 2025, LNCS, pp. 402–434, 2025.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-981-95-5119-4_13",
+      "catalogIdentityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-3-642-00468-1_27",
+      "title": "An Accumulator Based on Bilinear Maps and Efficient Revocation for Anonymous Credentials",
+      "authors": [
+        "Jan Camenisch",
+        "Markulf Kohlweiss",
+        "Claudio Soriente"
+      ],
+      "year": 2009,
+      "venue": "Public Key Cryptography – PKC 2009",
+      "catalogId": "CL4454",
+      "citation": "Jan Camenisch, Markulf Kohlweiss, Claudio Soriente. An Accumulator Based on Bilinear Maps and Efficient Revocation for Anonymous Credentials. Public Key Cryptography – PKC 2009, LNCS 5443, pp. 481–500, 2009.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-00468-1_27",
+      "catalogIdentityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23.",
+      "editionNote": "OpenAlex gives publication year 2009 (PKC 2009, LNCS 5443); the Master Catalog row gives 2008, the year of its IACR ePrint version 2008/539. Title, first author, venue and DOI match."
+    },
+    {
+      "doi": "10.1007/978-3-032-19567-8_1",
+      "title": "SoK: Anonymous Credentials for Digital Identity Wallets",
+      "authors": [
+        "Christian Bormann",
+        "Anja Lehmann"
+      ],
+      "year": 2026,
+      "venue": "Security Standardisation Research",
+      "catalogId": "CL177",
+      "citation": "Christian Bormann, Anja Lehmann. SoK: Anonymous Credentials for Digital Identity Wallets. Security Standardisation Research, LNCS, pp. 3–25, 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-19567-8_1",
+      "catalogIdentityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23."
     }
   ],
   "otherReferences": [
@@ -154,6 +216,30 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Pedersen’s original work supplies the hiding commitment construction used in the lab’s custom age-proof layer. It is a commitment foundation, not a specification or validation of the BBS-plus-age-proof composition implemented here."
+      },
+      {
+        "doi": "10.1007/978-3-031-30589-4_24",
+        "catalogId": "EP2023-0275",
+        "identityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "A security analysis of BBS signatures; read it for the research behind the issuer signature whose knowledge Exhibits 2 to 4 prove without showing it."
+      },
+      {
+        "doi": "10.1007/978-981-95-5119-4_13",
+        "catalogId": "CL7119",
+        "identityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "Measures how much concrete security BBS and BBS+ keep, including issuer-key recovery whose cost depends on how many signatures an attacker sees; Exhibit 3’s note explains why that count is about issued signatures, not presentations."
+      },
+      {
+        "doi": "10.1007/978-3-642-00468-1_27",
+        "catalogId": "CL4454",
+        "identityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "A pairing-based accumulator for revoking anonymous credentials: the kind of ZK accumulator membership that Exhibit 5’s comparison table names as the repair for the status-list index."
+      },
+      {
+        "doi": "10.1007/978-3-032-19567-8_1",
+        "catalogId": "CL177",
+        "identityStatus": "Exact DOI, title and first author matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "Surveys anonymous credential schemes for digital identity wallets, the setting of this lab’s credential, for a wider view than the comparison table in the last exhibit."
       }
     ]
   },

@@ -14,8 +14,25 @@
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "officialSource": "https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt",
+    "linkLabel": "Official draft (no DOI listed)",
     "noDoiReason": "No DOI listed by the official draft publisher.",
     "note": "Work in progress. Numbered draft associated with the lab’s documented draft-14 SHA-256 baseline; fixture provenance is recorded separately in docs/spec-provenance.md."
+  },
+  {
+    "label": "BBS signatures revisited",
+    "citation": "Stefano Tessaro, Chenzhi Zhu. Revisiting BBS Signatures. Advances in Cryptology – EUROCRYPT 2023, LNCS, pp. 691–721, 2023.",
+    "doi": "10.1007/978-3-031-30589-4_24",
+    "catalogId": "EP2023-0275",
+    "checkedUtc": "2026-12-23",
+    "note": "A security analysis of BBS signatures; read it for the research behind the issuer signature whose knowledge Exhibits 2 to 4 prove without showing it."
+  },
+  {
+    "label": "Key-recovery analysis of BBS and BBS+",
+    "citation": "Rutchathon Chairattana-Apirom, Stefano Tessaro. On the Concrete Security of BBS/BBS+ Signatures. Advances in Cryptology – ASIACRYPT 2025, LNCS, pp. 402–434, 2025.",
+    "doi": "10.1007/978-981-95-5119-4_13",
+    "catalogId": "CL7119",
+    "checkedUtc": "2026-12-23",
+    "note": "Measures how much concrete security BBS and BBS+ keep, including issuer-key recovery whose cost depends on how many signatures an attacker sees; Exhibit 3’s note explains why that count is about issued signatures, not presentations."
   },
   {
     "label": "Hashing to curve",
@@ -32,6 +49,7 @@
     "catalogId": "CL35723",
     "checkedUtc": "2026-12-21",
     "officialSource": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16",
+    "linkLabel": "Official draft (no DOI listed)",
     "noDoiReason": "No DOI listed by the official draft publisher.",
     "note": "Work in progress. This is the later revision discussed in the existing status note; the lab’s tested baseline remains draft-14, with no draft-16 conformance claim."
   },
@@ -50,5 +68,21 @@
     "catalogId": "CL10115",
     "checkedUtc": "2026-12-22",
     "note": "Pedersen’s original work supplies the hiding commitment construction used in the lab’s custom age-proof layer. It is a commitment foundation, not a specification or validation of the BBS-plus-age-proof composition implemented here."
+  },
+  {
+    "label": "Accumulator-based revocation",
+    "citation": "Jan Camenisch, Markulf Kohlweiss, Claudio Soriente. An Accumulator Based on Bilinear Maps and Efficient Revocation for Anonymous Credentials. Public Key Cryptography – PKC 2009, LNCS 5443, pp. 481–500, 2009.",
+    "doi": "10.1007/978-3-642-00468-1_27",
+    "catalogId": "CL4454",
+    "checkedUtc": "2026-12-23",
+    "note": "A pairing-based accumulator for revoking anonymous credentials: the kind of ZK accumulator membership that Exhibit 5’s comparison table names as the repair for the status-list index."
+  },
+  {
+    "label": "Survey of anonymous credentials for wallets",
+    "citation": "Christian Bormann, Anja Lehmann. SoK: Anonymous Credentials for Digital Identity Wallets. Security Standardisation Research, LNCS, pp. 3–25, 2026.",
+    "doi": "10.1007/978-3-032-19567-8_1",
+    "catalogId": "CL177",
+    "checkedUtc": "2026-12-23",
+    "note": "Surveys anonymous credential schemes for digital identity wallets, the setting of this lab’s credential, for a wider view than the comparison table in the last exhibit."
   }
 ]

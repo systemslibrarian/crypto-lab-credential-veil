@@ -79,13 +79,6 @@ npm run bench      # reproducible performance numbers (see docs/benchmarks.md)
 
 Requires Node 20.19+; CI uses Node 22.
 
-## Related Demos
-
-- [crypto-lab-pairing-gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) — the BLS12-381 pairing this lab consumes as a primitive.
-- [crypto-lab-blind-sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) — blind at *issuance* (the signer can't see), where BBS is blind at *showing* (the verifier can't see).
-- [crypto-lab-bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) — the logarithmic-size range proof; this lab uses the inspectable O(n) bit decomposition instead.
-- [crypto-lab-ring-sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) — anonymity among a set of signers, not selective disclosure of attributes.
-
 ## Build & Verify
 
 - **102 unit tests** (Vitest), colocated in `src/`, executed by the CI gate before deploy —
@@ -137,13 +130,31 @@ The active baseline is now [draft-14-sha256-20261030](docs/spec-provenance.md): 
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Ed25519 baseline.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Defines the Ed25519 signature used by the baseline exhibit.
 - **Tested BBS draft baseline.** T. Looker, V. Kalos, A. Whitehead, M. Lodder, G. Bernstein. The BBS Signature Scheme. draft-irtf-cfrg-bbs-signatures-14, IRTF Internet-Draft, 29 October 2026. [Official draft (no DOI listed)](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt). Work in progress. Numbered draft associated with the lab’s documented draft-14 SHA-256 baseline; fixture provenance is recorded separately in docs/spec-provenance.md.
+- **BBS signatures revisited.** Stefano Tessaro, Chenzhi Zhu. Revisiting BBS Signatures. Advances in Cryptology – EUROCRYPT 2023, LNCS, pp. 691–721, 2023. [doi:10.1007/978-3-031-30589-4_24](https://doi.org/10.1007/978-3-031-30589-4_24). A security analysis of BBS signatures; read it for the research behind the issuer signature whose knowledge Exhibits 2 to 4 prove without showing it.
+- **Key-recovery analysis of BBS and BBS+.** Rutchathon Chairattana-Apirom, Stefano Tessaro. On the Concrete Security of BBS/BBS+ Signatures. Advances in Cryptology – ASIACRYPT 2025, LNCS, pp. 402–434, 2025. [doi:10.1007/978-981-95-5119-4_13](https://doi.org/10.1007/978-981-95-5119-4_13). Measures how much concrete security BBS and BBS+ keep, including issuer-key recovery whose cost depends on how many signatures an attacker sees; Exhibit 3’s note explains why that count is about issued signatures, not presentations.
 - **Hashing to curve.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Reference for the hash-to-curve operations used by the BBS point generators.
 - **Later BBS draft discussed by the lab.** T. Looker, V. Kalos, A. Whitehead, M. Lodder, G. Bernstein. The BBS Signature Scheme. draft-irtf-cfrg-bbs-signatures-16, IRTF Internet-Draft, 15 December 2026. [Official draft (no DOI listed)](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16). Work in progress. This is the later revision discussed in the existing status note; the lab’s tested baseline remains draft-14, with no draft-16 conformance claim.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, the hash function used by this lab’s BLS12-381-SHA-256 BBS profile and supporting digest operations. The exact BBS transcript and message-to-scalar rules remain pinned to the separately linked draft-14 baseline.
 - **Pedersen commitment foundation.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, LNCS 576, pp. 129–140, 1992. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). Pedersen’s original work supplies the hiding commitment construction used in the lab’s custom age-proof layer. It is a commitment foundation, not a specification or validation of the BBS-plus-age-proof composition implemented here.
+- **Accumulator-based revocation.** Jan Camenisch, Markulf Kohlweiss, Claudio Soriente. An Accumulator Based on Bilinear Maps and Efficient Revocation for Anonymous Credentials. Public Key Cryptography – PKC 2009, LNCS 5443, pp. 481–500, 2009. [doi:10.1007/978-3-642-00468-1_27](https://doi.org/10.1007/978-3-642-00468-1_27). A pairing-based accumulator for revoking anonymous credentials: the kind of ZK accumulator membership that Exhibit 5’s comparison table names as the repair for the status-list index.
+- **Survey of anonymous credentials for wallets.** Christian Bormann, Anja Lehmann. SoK: Anonymous Credentials for Digital Identity Wallets. Security Standardisation Research, LNCS, pp. 3–25, 2026. [doi:10.1007/978-3-032-19567-8_1](https://doi.org/10.1007/978-3-032-19567-8_1). Surveys anonymous credential schemes for digital identity wallets, the setting of this lab’s credential, for a wider view than the comparison table in the last exhibit.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list are generated from `src/reading.json`; run `npm run reading:write` after editing it. `npm run reading:check` runs before the build. DOI and edition metadata are recorded in [docs/doi-verification.json](docs/doi-verification.json). This bibliographic check does not establish a complete literature review or change the tested BBS baseline.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
+- [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/)
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+- [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/)
+- [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/)
+
+<!-- END GENERATED RELATED DEMOS -->
