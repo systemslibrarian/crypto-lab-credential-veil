@@ -231,7 +231,18 @@
         <p id="setup-status" role="status" aria-live="polite" class="status-line">Generating issuer keys…</p>
       </section>
 
-      <section class="panel" aria-labelledby="baseline-h">
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> All-or-nothing disclosure</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Selective disclosure</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Unlinkability</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Predicate proof</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Revocation</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> What hides what, from whom</a></li>
+        </ol>
+      </nav>
+
+      <section id="exhibit-1" class="panel" aria-labelledby="baseline-h">
         <h2 id="baseline-h">1 · The problem: all-or-nothing disclosure</h2>
         <p>
           The baseline sends one Ed25519-signed document. Try to prove you're at least 18 and watch what the verifier
@@ -241,7 +252,7 @@
         <div id="baseline-out" class="exhibit-out"></div>
       </section>
 
-      <section class="panel" aria-labelledby="sd-h">
+      <section id="exhibit-2" class="panel" aria-labelledby="sd-h">
         <h2 id="sd-h">2 · Selective disclosure — the headline</h2>
         <p>
           Same credential, BBS-signed. Check exactly the fields you want the verifier to see, then step through what
@@ -271,7 +282,7 @@
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="unlink-h">
+      <section id="exhibit-3" class="panel" aria-labelledby="unlink-h">
         <h2 id="unlink-h">3 · Unlinkability — compare three presentations</h2>
         <p>
           Present the same credential three times, revealing the same field. Compare the randomized BBS proof bytes
@@ -295,7 +306,7 @@
 
       </section>
 
-      <section class="panel" aria-labelledby="age-h">
+      <section id="exhibit-4" class="panel" aria-labelledby="age-h">
         <h2 id="age-h">4 · Predicate proof: "at least 18" without a birth date</h2>
         <p>
           The credential's date of birth is signed as its day count, so the holder can prove
@@ -314,7 +325,7 @@
         <div id="age-out" class="exhibit-out"></div>
       </section>
 
-      <section class="panel" aria-labelledby="revoke-h">
+      <section id="exhibit-5" class="panel" aria-labelledby="revoke-h">
         <h2 id="revoke-h">5 · Revocation — the honest tension</h2>
         <p>
           Revocation needs the verifier to check <em>something</em> about this credential — and anything checkable is
@@ -380,7 +391,7 @@
         </details>
       </section>
 
-      <section class="panel" aria-labelledby="compare-h">
+      <section id="exhibit-6" class="panel" aria-labelledby="compare-h">
         <h2 id="compare-h">What hides what, from whom</h2>
         <p class="scope-note">
           <strong>On the name:</strong> this lab implements the scheme in
@@ -508,13 +519,6 @@
 <!-- END GENERATED RELATED DEMOS -->
 
       <footer class="scripture-footer">
-        <p>
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/">crypto-lab-pairing-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-blind-sign/">crypto-lab-blind-sign</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/">crypto-lab-bulletproofs</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-ring-sign/">crypto-lab-ring-sign</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>
