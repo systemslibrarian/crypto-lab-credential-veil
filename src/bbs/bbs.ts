@@ -1,5 +1,5 @@
 /**
- * BBS signatures (draft-irtf-cfrg-bbs-signatures-13), BLS12-381-SHA-256 suite.
+ * BBS signatures (draft-irtf-cfrg-bbs-signatures-14), BLS12-381-SHA-256 suite.
  * Implements the draft equations using separately passed helper arguments
  * (see docs/bbs-baseline-review.md); validated against the official
  * fixture KATs in ./fixtures.
